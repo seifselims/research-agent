@@ -1,0 +1,10 @@
+{
+  "venvPath": "server",
+  "venv": ".venv",
+  "pythonVersion": "3.13",
+  "executionEnvironments": [
+    { "root": "server/src" },
+    { "root": "server", "extraPaths": ["server/src"] }
+  ],
+  "exclude": ["**/node_modules", "**/.venv", "**/__pycache__", "web"]
+}
