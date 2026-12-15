@@ -56,9 +56,10 @@ from research_agent.db.enums import (
     SubQuestionStatus,
 )
 
-# Must match the embedding model's output size. Provisional: text-embedding-3-small (1536).
+# Must match the embedding model's output size: google/embeddinggemma-2 (768).
 # Changing it needs a migration that alters source_chunks.embedding (and re-embeds chunks).
-EMBEDDING_DIM = 1536
+# agent/embeddings.py refuses to start if the model's output size differs.
+EMBEDDING_DIM = 768
 
 
 def _enum(enum_cls: type[StrEnum], name: str) -> SAEnum:

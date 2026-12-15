@@ -67,6 +67,8 @@ env/
 .coverage.*
 htmlcov/
 .ipynb_checkpoints/
+# Downloaded Hugging Face models (HF_HOME, see server/src/research_agent/config.py)
+server/.cache/
 
 # --- Docker / local data ---
 docker-compose.override.yml
