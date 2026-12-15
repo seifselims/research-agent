@@ -42,7 +42,12 @@ asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "session"
 asyncio_default_test_loop_scope = "session"
 testpaths = ["tests"]
-markers = ["model: loads the real embedding model (slow on first run: downloads it)"]
+# LiteLLM's own types trigger this pydantic warning on import; not our code.
+filterwarnings = ["ignore:Item .* is using the `ReadOnly` qualifier:UserWarning"]
+markers = [
+    "model: loads the real embedding model (slow on first run: downloads it)",
+    "llm: calls the real LLM API (needs GEMINI_API_KEY; skipped without it)",
+]
 
 [tool.ruff]
 line-length = 100
