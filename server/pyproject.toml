@@ -47,6 +47,7 @@ filterwarnings = ["ignore:Item .* is using the `ReadOnly` qualifier:UserWarning"
 markers = [
     "model: loads the real embedding model (slow on first run: downloads it)",
     "llm: calls the real LLM API (needs GEMINI_API_KEY; skipped without it)",
+    "search: calls the real search API, 1 credit (needs TAVILY_API_KEY; skipped without it)",
 ]
 
 [tool.ruff]

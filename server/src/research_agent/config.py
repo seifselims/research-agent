@@ -1,5 +1,6 @@
 from functools import lru_cache
 from pathlib import Path
+from typing import Literal
 
 from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -47,6 +48,15 @@ class Settings(BaseSettings):
     llm_fallback_model: str = "gemini/gemini-3.1-flash-lite"
     llm_max_retries: int = 2  # LiteLLM retries with backoff (429s, 5xx, timeouts)
     llm_timeout_s: float = 60.0  # per attempt; keep short so an overloaded model fails fast
+
+    # Web search (worker only): Tavily. Free plan: 1,000 credits a month, no card
+    # (https://app.tavily.com). A basic search costs 1 credit, advanced 2; Extract costs
+    # 1 credit per 5 URLs (2 for advanced) and is only a fallback when our own fetch fails.
+    tavily_api_key: SecretStr | None = None
+    search_depth: Literal["basic", "advanced"] = "basic"
+    search_max_results: int = 8  # per query; Select picks from these
+    search_timeout_s: float = 20.0
+    search_max_retries: int = 2  # retries on 429, 5xx and network errors, with backoff
 
 
 @lru_cache
